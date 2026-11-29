@@ -29,13 +29,19 @@ import com.palone.paloneapp.ui.PaloneApp
 import com.palone.paloneapp.ui.SubstitutionsViewModel
 import com.palone.paloneapp.ui.TimetableViewModel
 import com.palone.paloneapp.ui.theme.PaloneAppTheme
+import com.palone.paloneapp.utils.locale.LocaleHelper
 import com.palone.paloneapp.utils.PreferencesProvider.PreferencesProviderImpl
 import kotlinx.coroutines.CoroutineScope
 import kotlin.coroutines.EmptyCoroutineContext
+import com.palone.paloneapp.utils.notifications.NotificationChannels
 
 class MainActivity : ComponentActivity() {
     private val CHANNELID = "com.palone.paloneapp.channelID"
     private val CHANNELNAME = "Main notification channel"
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.wrap(newBase))
+    }
 
     @RequiresApi(Build.VERSION_CODES.N)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,6 +57,7 @@ class MainActivity : ComponentActivity() {
         substitutionsViewModel.updatePreferencesProvider(preferencesProvider)
 
         createNotificationChannel()
+        NotificationChannels.create(this)
 
         Firebase.messaging.subscribeToTopic("mainTopic")
             .addOnCompleteListener { task ->
@@ -97,21 +104,6 @@ class MainActivity : ComponentActivity() {
             val token = task.result
             Log.i("token", token)
         })
-        when (PackageManager.PERMISSION_GRANTED) {
-            ContextCompat.checkSelfPermission(
-                this.baseContext,
-                Manifest.permission.POST_NOTIFICATIONS
-            ) -> {
-                //Access granted
-            }
-            else -> {
-                if (Build.VERSION.SDK_INT >= 33) {
-                    requestPermissionLauncher.launch(
-                        Manifest.permission.POST_NOTIFICATIONS
-                    )
-                }
-            }
-        }
     }
 
     // Declare the launcher at the top of your Activity/Fragment:

@@ -14,35 +14,23 @@ class TimetableDataProvider {
         timetableDataParser: TimetableDataResponseToListOfTimetableDataParserInterface
     ): Flow<List<TimetableData>> =
         flow {
+            emit(timetableDataManager.getTimetableDataFromLocalJsonFile(filePath, "latest_timetable_data.json"))
             try {
-                Log.i("Emiting json", "hyh")
-                emit(
-                    timetableDataManager.getTimetableDataFromLocalJsonFile(
-                        filePath,
-                        "latest_timetable_data.json"
-                    )
-                )
-                val data = TimetableRemoteDataProvider().getRemoteTimetableData(
-                    timetableDataParser,
-                    TimetableRemoteDataProvider().getRemoteTtViewerData().response?.regular?.default_num?.toInt()
-                        ?: 100
-                )
-                if (data.isNotEmpty()) {
-                    timetableDataManager.saveTimetableDataToLocalJsonFile(
-                        data,
-                        filePath,
-                        "latest_timetable_data.json"
-                    )
-                    emit(
-                        timetableDataManager.getTimetableDataFromLocalJsonFile(
-                            filePath,
-                            "latest_timetable_data.json"
-                        )
-                    )
+                val remote = TimetableRemoteDataProvider()
+                val version = remote.resolveTimetableVersion()
+                if (version == null) {
+                    Log.e("Timetable", "Nie udało się ustalić wersji planu")
+                    return@flow
                 }
-
+                val data = remote.getRemoteTimetableData(timetableDataParser, version)
+                if (data.isNotEmpty()) {
+                    timetableDataManager.saveTimetableDataToLocalJsonFile(data, filePath, "latest_timetable_data.json")
+                    emit(timetableDataManager.getTimetableDataFromLocalJsonFile(filePath, "latest_timetable_data.json"))
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
-                emit(emptyList())
+                Log.e("Timetable", "Refresh failed", e)
             }
         }
 }

@@ -5,4 +5,5 @@ import com.palone.paloneapp.data.models.DateSystem
 interface TimeManager {
     fun getCurrentDate(): DateSystem
     fun getTomorrowDate(): DateSystem
+    fun getNextSchoolDate(): DateSystem
 }

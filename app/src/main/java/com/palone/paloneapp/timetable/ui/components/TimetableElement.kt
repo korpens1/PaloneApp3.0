@@ -16,6 +16,8 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import com.palone.paloneapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -183,7 +185,7 @@ fun TimetableElement(
                         )
                     }
                     if (shouldShowSubstitutions.value && substitutions.isNotEmpty()) {
-                        Text(text = if (areSubstitutionsForTomorrow) "Jutro:" else "Dzisiaj:")
+                        Text(text = if (areSubstitutionsForTomorrow) stringResource(R.string.tmtb_tomorrow) else stringResource(R.string.tmtb_today))
                         substitutions.sortedBy { it.subject }.forEach {
                             TimetableElementContent(
                                 isNow = false,

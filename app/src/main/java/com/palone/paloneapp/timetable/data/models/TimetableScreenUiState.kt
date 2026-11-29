@@ -9,6 +9,8 @@ import com.palone.paloneapp.data.models.DateSystem
 data class TimetableScreenUiState(
     val selectedSchoolClass: String = "",
     val hiddenGroups: List<String> = emptyList(),
+    val schoolClassNames: List<String> = emptyList(),
+    val groupSelections: Map<String, String> = emptyMap(),
     val selectedDay: String = "Pn",
     val isLoading: Boolean = false,
     val errorMessage: String = "",

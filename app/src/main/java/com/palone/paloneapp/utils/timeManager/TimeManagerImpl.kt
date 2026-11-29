@@ -41,4 +41,27 @@ class TimeManagerImpl(private val calendar: Calendar) : TimeManager {
             }
         )
     }
+
+    override fun getNextSchoolDate(): DateSystem {
+        val temp = Calendar.getInstance()
+        temp.timeInMillis = calendar.timeInMillis
+        do {
+            temp.add(Calendar.DAY_OF_MONTH, 1)
+        } while (temp.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY ||
+            temp.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY
+        )
+        return DateSystem(
+            temp.get(Calendar.YEAR),
+            temp.get(Calendar.MONTH) + 1,
+            temp.get(Calendar.DAY_OF_MONTH),
+            when (temp.get(Calendar.DAY_OF_WEEK) - 1) {
+                1 -> "Pn"
+                2 -> "Wt"
+                3 -> "Śr"
+                4 -> "Czw"
+                5 -> "Pi"
+                else -> "weekend"
+            }
+        )
+    }
 }

@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.palone.paloneapp.ui.SubstitutionsViewModel
+import com.palone.paloneapp.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun QueryFilterDialog(viewModel: SubstitutionsViewModel) {
@@ -27,7 +29,7 @@ fun QueryFilterDialog(viewModel: SubstitutionsViewModel) {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(text = "Filtruj po klasie:", modifier = Modifier.padding(bottom = 5.dp))
+                Text(text = stringResource(R.string.sbt_class_filter), modifier = Modifier.padding(bottom = 5.dp))
                 TextField(
                     value = viewModel.uiState.collectAsState().value.classFilter,
                     onValueChange = { viewModel.updateClassFilter(it);viewModel.refreshFilteredSubstitutionsWithQuery() },

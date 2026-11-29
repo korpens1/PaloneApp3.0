@@ -4,4 +4,133 @@
     <string name="add_widget">Add widget</string>
     <string name="app_widget_description">This is an app widget description</string>
     <string name="msg_token_fmt">token?</string>
+    <!--  Onboarding  -->
+    <string name="onb_title">Witaj w Palone 2.0</string>
+    <string name="onb_subtitle">Ustaw aplikację pod siebie – zajmie to chwilę.</string>
+    <string name="onb_language_title">Język</string>
+    <string name="onb_language_pl" translatable="false">Polski</string>
+    <string name="onb_language_en" translatable="false">English</string>
+    <string name="onb_language_system_hint">z systemu</string>
+    <string name="onb_class_title">Klasa</string>
+    <string name="onb_class_placeholder">Wybierz klasę</string>
+    <string name="onb_class_loading">Pobieranie klas z Edupage…</string>
+    <string name="onb_retry">Spróbuj ponownie</string>
+    <string name="onb_groups_title">Twoje grupy</string>
+    <string name="onb_groups_hint">Wybierz swoją grupę – plan pokaże tylko Twoje lekcje.</string>
+    <string name="onb_cat_division">Podział klasy na grupy</string>
+    <string name="onb_cat_german_russian">Drugi język</string>
+    <string name="onb_none">Żadne</string>
+    <string name="onb_religion">Religia</string>
+    <string name="onb_ethics">Etyka</string>
+    <string name="onb_lang_german">Niemiecki</string>
+    <string name="onb_lang_russian">Rosyjski</string>
+    <string name="onb_group_word">Grupa</string>
+    <string name="onb_cat_english">Język angielski</string>
+    <string name="onb_cat_religion">Religia / Etyka</string>
+    <string name="onb_all">Wszystkie</string>
+    <string name="onb_start">Zaczynamy</string>
+    <string name="onb_pick_class_first">Wybierz klasę, aby kontynuować</string>
+    <string name="onb_next">Dalej</string>
+    <!--  Permissions  -->
+    <string name="perm_title">Powiadomienia</string>
+    <string name="perm_subtitle">Aby zacząć, zezwól aplikacji na wysyłanie powiadomień.</string>
+    <string name="perm_why_title">Do czego ich używamy</string>
+    <string name="perm_reason_changes_title">Zmiany w planie lekcji</string>
+    <string name="perm_reason_changes_desc">Dowiesz się od razu, gdy Twój plan się zmieni.</string>
+    <string name="perm_reason_subs_title">Zastępstwa</string>
+    <string name="perm_reason_subs_desc">Powiadomimy Cię, gdy pojawią się nowe zastępstwa.</string>
+    <string name="perm_reason_lesson_title">Aktualna i następna lekcja</string>
+    <string name="perm_reason_lesson_desc">Na bieżąco zobaczysz, jaka lekcja trwa i co będzie dalej.</string>
+    <string name="perm_status_title">Status uprawnień</string>
+    <string name="perm_status_granted">Włączone</string>
+    <string name="perm_status_denied">Wyłączone</string>
+    <string name="perm_status_denied_hint">Bez powiadomień nie przejdziesz dalej – zezwól, aby zacząć korzystać z aplikacji.</string>
+    <string name="perm_allow">Zezwól na powiadomienia</string>
+    <string name="perm_open_settings">Otwórz ustawienia</string>
+    <string name="perm_open_settings_hint">Powiadomienia są zablokowane. Włącz je w ustawieniach aplikacji, a potem wróć tutaj.</string>
+    <string name="perm_need_allow">Zezwól na powiadomienia, aby kontynuować</string>
+    <!--  Settings  -->
+    <string name="settings_run_onboarding">Konfiguracja początkowa</string>
+    <string name="settings_back">Cofnij</string>
+    <string name="settings_notification">POWIADOMIENIA</string>
+    <string name="settings_not_new_sub">Nowe zastępstwa</string>
+    <string name="settings_not_timetable_change">Zmiany planu lekcji</string>
+    <string name="settings_not_act_lesson">Aktualna lekcja</string>
+    <string name="settings_other">INNE</string>
+    <string name="settings_contact">Kontakt</string>
+    <string name="settings_later">Więcej opcji wkrótce...</string>
+    <string name="settings_edit_colors">Edytuj kolory</string>
+    <string name="settings_show_as_notify">Wyświetlanie obecnej lekcji jako powiadomienie</string>
+    <string name="settings_accent_color">Wybierz kolor akcentu</string>
+    <string name="settings_accent_default">Domyślny kolor</string>
+    <!--  Substitutions  -->
+    <string name="sbt_all_day">Cały dzień</string>
+    <string name="sbt_no_informations">Brak informacji. Jeśli masz pewność, że nowe dostępstwa już są dostępne - sprawdź ustawienia filtra</string>
+    <string name="sbt_class_filter">Filtruj po klasie:</string>
+    <!--  Timetable  -->
+    <string name="tmtb_today">Dzisiaj:</string>
+    <string name="tmtb_tomorrow">Jutro:</string>
+    <!--  Sidebar  -->
+    <string name="sidebar_hide_groups">Ukryj aktualnie wyświetlane grupy</string>
+    <string name="sidebar_search_teacher">Wyszukaj nauczyciela</string>
+    <string name="sidebar_search_class">Wyszukaj po sali lekcyjnej</string>
+    <string name="sidebar_options">Opcje</string>
+    <string name="sidebar_full_class">Cała klasa</string>
+    <string name="sidebar_sel_groups_to_hide">Wskaż grupy które chcesz ukryć</string>
+    <string name="sidebar_teacher_initials">Inicjały z planu lekcji</string>
+    <string name="sidebar_class_name">Nazwa klasy z planu lekcji</string>
+    <!-- Notify -->
+    <string name="notif_channel_substitutions">Nowe zastępstwa</string>
+    <string name="notif_channel_substitutions_desc">Powiadomienia o nowych zastępstwach</string>
+    <string name="notif_channel_timetable_changes">Zmiany planu lekcji</string>
+    <string name="notif_channel_timetable_changes_desc">Powiadomienia o zmianach w planie lekcji</string>
+    <string name="notif_channel_current_lesson">Aktualna lekcja</string>
+    <string name="notif_channel_current_lesson_desc">Pokazuje trwającą/następną lekcję</string>
+
+    <string name="set_title">Ustawienia</string>
+    <string name="set_back">Wstecz</string>
+    <string name="set_close">Zamknij</string>
+
+    <string name="set_section_notifications">Powiadomienia</string>
+    <string name="set_notif_substitutions">Nowe zastępstwa</string>
+    <string name="set_notif_substitutions_desc">Gdy pojawią się zastępstwa dla Twojej klasy</string>
+    <string name="set_notif_timetable">Zmiany planu lekcji</string>
+    <string name="set_notif_timetable_desc">Gdy zmieni się Twój plan</string>
+    <string name="set_notif_lesson">Aktualna lekcja</string>
+    <string name="set_notif_lesson_desc">Stałe powiadomienie z trwającą lekcją</string>
+    <string name="set_notif_system">Powiadomienia w systemie</string>
+    <string name="set_notif_system_on">Włączone – dotknij, aby zmienić w ustawieniach</string>
+    <string name="set_notif_system_off">Wyłączone – dotknij, aby włączyć</string>
+
+    <string name="set_section_look">Wygląd i język</string>
+    <string name="set_language">Język</string>
+    <string name="set_language_hint">Niektóre ekrany nie są jeszcze przetłumaczone.</string>
+    <string name="set_accent">Kolor akcentu</string>
+    <string name="set_accent_desc">Dostosuj wygląd aplikacji</string>
+
+    <string name="set_section_setup">Konfiguracja</string>
+    <string name="set_setup_desc">Klasa, grupy, język i powiadomienia</string>
+
+    <string name="set_section_about">O aplikacji</string>
+    <string name="set_version">Wersja</string>
+    <string name="set_privacy_policy">Polityka prywatności</string>
+    <string name="set_privacy_policy_desc">Otwiera stronę w przeglądarce</string>
+    <string name="set_data_info">Dane i prywatność</string>
+    <string name="set_data_info_desc">Jakie dane przetwarza aplikacja</string>
+    <string name="set_data_text">Aplikacja nie wymaga konta ani logowania.\n\nPlan lekcji i zastępstwa są pobierane z publicznie dostępnych stron szkoły (Edupage).\n\nWybrana klasa, grupy, język i kolory są zapisywane tylko na Twoim urządzeniu.\n\nPowiadomienia push są dostarczane przez Firebase Cloud Messaging (Google) i wymagają technicznego identyfikatora instalacji aplikacji.\n\nAplikacja używa Firebase Analytics i Firebase In-App Messaging (Google) do zbierania anonimowych statystyk użycia oraz wyświetlania komunikatów w aplikacji.\n\nAby usunąć dane zapisane na urządzeniu, wyczyść dane aplikacji w ustawieniach systemu albo ją odinstaluj. Szczegóły znajdziesz w polityce prywatności.</string>
+    <string name="set_licenses">Licencje open source</string>
+    <string name="set_licenses_intro">Aplikacja korzysta z bibliotek open source:</string>
+    <string name="set_legal">Informacje prawne</string>
+    <string name="set_legal_text">Palone 2.0 to niezależny projekt. Nie jest oficjalną aplikacją Edupage ani szkoły i nie jest z nimi powiązany.\n\nPlan lekcji i zastępstwa pochodzą z publicznie dostępnych źródeł i mogą być niepełne lub opóźnione. W razie wątpliwości sprawdź oficjalne informacje szkoły.\n\nAplikacja jest udostępniana bez gwarancji.</string>
+
+    <string name="set_section_support">Wsparcie</string>
+    <string name="set_rate">Oceń w Google Play</string>
+    <string name="set_report">Zgłoś problem</string>
+    <string name="set_report_desc">Wyślij e-mail z informacjami o aplikacji</string>
+    <string name="set_report_subject">Zgłoszenie problemu – Palone 2.0</string>
+    <string name="set_report_body">Opisz problem:\n\n\n---\nWersja aplikacji: %1$s\nAndroid: %2$s\nUrządzenie: %3$s</string>
+    <string name="set_contact">Kontakt</string>
+    <string name="set_donate">Wesprzyj twórcę</string>
+    <string name="set_footer">Palone 2.0 · wersja %1$s</string>
+    
 </resources>

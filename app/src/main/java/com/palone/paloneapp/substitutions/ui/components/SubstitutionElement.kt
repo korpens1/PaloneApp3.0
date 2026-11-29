@@ -17,6 +17,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.palone.paloneapp.substitutions.data.models.SubstitutionData
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -44,7 +47,7 @@ fun SubstitutionElement(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "${currentDay.dayOfMonth}-${currentDay.monthNumber}-${currentDay.year}",
+                        text = "${currentDay.dayOfMonth}.${currentDay.monthNumber}.${currentDay.year}",
                         fontSize = 15.sp,
                         color = Color(red = 203, green = 191, blue = 187, alpha = 0xAA)
                     )
@@ -116,7 +119,8 @@ fun SubstitutionElement(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "@PaloneApp",
+                        text = "© ${Clock.System.now()
+                            .toLocalDateTime(TimeZone.currentSystemDefault()).year} • Palone App 2.0",
                         fontSize = 15.sp,
                         color = Color(red = 203, green = 191, blue = 187, alpha = 0xAA)
                     )

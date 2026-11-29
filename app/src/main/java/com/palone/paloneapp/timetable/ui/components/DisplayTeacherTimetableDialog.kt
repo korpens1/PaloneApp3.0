@@ -22,6 +22,8 @@ import androidx.compose.ui.window.Dialog
 import com.palone.paloneapp.timetable.data.models.TimetableData
 import com.palone.paloneapp.timetable.data.models.TimetableDataEntry
 import java.util.*
+import androidx.compose.ui.res.stringResource
+import com.palone.paloneapp.R
 
 @RequiresApi(Build.VERSION_CODES.N)
 @Composable
@@ -57,7 +59,7 @@ fun DisplayTeacherTimetableDialog(data: List<TimetableData>, onDismissRequest: (
                     modifier = Modifier.padding(5.dp)
                 ) {
 //                    Text(text = "Uwaga! Wielkość liter ma znaczenie!")
-                    TextField(placeholder = { Text(text = "Inicjały z planu lekcji") },
+                    TextField(placeholder = { Text(text = stringResource(R.string.sidebar_teacher_initials)) },
                         value = query.value,
                         onValueChange = { query.value = it;dataToDisplay.clear() })
                 }

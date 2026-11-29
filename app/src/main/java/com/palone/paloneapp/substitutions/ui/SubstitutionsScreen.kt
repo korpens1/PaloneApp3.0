@@ -46,6 +46,8 @@ import com.palone.paloneapp.ui.components.MainFloatingActionButton
 import com.palone.paloneapp.ui.components.TopBar
 import com.palone.paloneapp.utils.composableToBitmap
 import com.palone.paloneapp.utils.shareAImage
+import com.palone.paloneapp.R
+import androidx.compose.ui.res.stringResource
 
 
 @OptIn(ExperimentalAnimationApi::class)
@@ -86,7 +88,7 @@ fun SubstitutionsScreen(viewModel: SubstitutionsViewModel, navHostController: Na
 
             drawerContent = {
             DrawerItem(
-                title = "Opcje",
+                title = stringResource(R.string.sidebar_options),
                 onClick = { navHostController.navigate(ScreensProperties.SettingsScreen.route) })
         },
         drawerBackgroundColor = MaterialTheme.colors.background,
@@ -176,7 +178,7 @@ fun SubstitutionsScreen(viewModel: SubstitutionsViewModel, navHostController: Na
                             substitutionData = SubstitutionData(
                                 entries = listOf(
                                     SubstitutionDataEntry(
-                                        teacherReplacement = "Brak informacji. Jeśli masz pewność, że nowe dostępstwa już są dostępne - sprawdź ustawienia filtra"
+                                        teacherReplacement = stringResource(R.string.sbt_no_informations)
                                     )
                                 )
                             ),

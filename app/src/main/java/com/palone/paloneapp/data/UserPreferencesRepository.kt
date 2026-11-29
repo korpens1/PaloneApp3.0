@@ -14,6 +14,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
         val SCHOOL_CLASS = stringPreferencesKey("school_class")
         val LAST_SCREEN = stringPreferencesKey("screen")
         val HIDDEN_GROUPS_FILTER = stringSetPreferencesKey("hidden_groups")
+        val GROUP_SELECTIONS = stringSetPreferencesKey("group_selections")
     }
 
     suspend fun updateFilterQuery(query: String) {
@@ -25,6 +26,12 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     suspend fun updateHiddenGroupsFilter(groups: Set<String>) {
         dataStore.edit { preferences ->
             preferences[Preference.HIDDEN_GROUPS_FILTER] = groups
+        }
+    }
+
+    suspend fun updateGroupSelections(selections: Set<String>) {
+        dataStore.edit { preferences ->
+            preferences[Preference.GROUP_SELECTIONS] = selections
         }
     }
 
@@ -61,6 +68,18 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
             }
         }.map { preferences ->
             preferences.get(Preference.HIDDEN_GROUPS_FILTER) ?: emptySet()
+        }
+
+    val groupSelectionsFlow: Flow<Set<String>> = dataStore.data
+        .catch { exception ->
+            if (exception is IOException) {
+                exception.printStackTrace()
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }.map { preferences ->
+            preferences.get(Preference.GROUP_SELECTIONS) ?: emptySet()
         }
 
     val schoolClassFlow: Flow<String> = dataStore.data

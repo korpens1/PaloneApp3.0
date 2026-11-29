@@ -1,0 +1,128 @@
+<resources>
+    <!--  Onboarding  -->
+    <string name="onb_title">Welcome to Palone 2.0</string>
+    <string name="onb_subtitle">Set the app up for yourself – it only takes a moment.</string>
+    <string name="onb_language_title">Language</string>
+    <string name="onb_language_system_hint">from system</string>
+    <string name="onb_class_title">Class</string>
+    <string name="onb_class_placeholder">Select your class</string>
+    <string name="onb_class_loading">Loading classes from Edupage…</string>
+    <string name="onb_retry">Try again</string>
+    <string name="onb_groups_title">Your groups</string>
+    <string name="onb_groups_hint">Pick your group – the timetable will only show your lessons.</string>
+    <string name="onb_cat_division">Class split into groups</string>
+    <string name="onb_cat_german_russian">Second language</string>
+    <string name="onb_none">None</string>
+    <string name="onb_religion">Religion</string>
+    <string name="onb_ethics">Ethics</string>
+    <string name="onb_lang_german">Deutsch</string>
+    <string name="onb_lang_russian">Russian</string>
+    <string name="onb_group_word">Group</string>
+    <string name="onb_cat_english">English</string>
+    <string name="onb_cat_religion">Religion / Ethics</string>
+    <string name="onb_all">All</string>
+    <string name="onb_start">Let\'s go</string>
+    <string name="onb_pick_class_first">Select a class to continue</string>
+    <string name="onb_next">Next</string>
+    <!--  Permissions  -->
+    <string name="perm_title">Notifications</string>
+    <string name="perm_subtitle">To get started, allow the app to send notifications.</string>
+    <string name="perm_why_title">What we use them for</string>
+    <string name="perm_reason_changes_title">Timetable changes</string>
+    <string name="perm_reason_changes_desc">You\'ll know right away when your timetable changes.</string>
+    <string name="perm_reason_subs_title">Substitutions</string>
+    <string name="perm_reason_subs_desc">We\'ll notify you when new substitutions appear.</string>
+    <string name="perm_reason_lesson_title">Current and next lesson</string>
+    <string name="perm_reason_lesson_desc">See which lesson is on now and what comes next.</string>
+    <string name="perm_status_title">Permission status</string>
+    <string name="perm_status_granted">Enabled</string>
+    <string name="perm_status_denied">Disabled</string>
+    <string name="perm_status_denied_hint">You can\'t continue without notifications – allow them to start using the app.</string>
+    <string name="perm_allow">Allow notifications</string>
+    <string name="perm_open_settings">Open settings</string>
+    <string name="perm_open_settings_hint">Notifications are blocked. Enable them in the app settings, then come back here.</string>
+    <string name="perm_need_allow">Allow notifications to continue</string>
+    <!--  Settings  -->
+    <string name="settings_run_onboarding">Setup wizard</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_notification">NOTIFICATIONS</string>
+    <string name="settings_not_new_sub">New substitutions</string>
+    <string name="settings_not_timetable_change">Timetable changes</string>
+    <string name="settings_not_act_lesson">Current lesson</string>
+    <string name="settings_other">OTHER</string>
+    <string name="settings_contact">Contact</string>
+    <string name="settings_later">More options coming soon...</string>
+    <string name="settings_edit_colors">Edit colors</string>
+    <string name="settings_show_as_notify">Show current lesson as a notification</string>
+    <string name="settings_accent_color">Choose accent color</string>
+    <string name="settings_accent_default">Default color</string>
+    <!--  Substitutions  -->
+    <string name="sbt_all_day">All day</string>
+    <string name="sbt_no_informations">No information available. If you are sure new substitutions are already available, check your filter settings</string>
+    <string name="sbt_class_filter">Filter by class:</string>
+    <!--  Timetable  -->
+    <string name="tmtb_today">Today:</string>
+    <string name="tmtb_tomorrow">Tomorrow:</string>
+    <!--  Sidebar  -->
+    <string name="sidebar_hide_groups">Hide currently displayed groups</string>
+    <string name="sidebar_search_teacher">Search for a teacher</string>
+    <string name="sidebar_search_class">Search by classroom</string>
+    <string name="sidebar_options">Options</string>
+    <string name="sidebar_full_class">Whole class</string>
+    <string name="sidebar_sel_groups_to_hide">Select groups to hide</string>
+    <string name="sidebar_teacher_initials">Initials from timetable</string>
+    <string name="sidebar_class_name">Class name from timetable</string>
+    <!-- Notify-->
+    <string name="notif_channel_substitutions">New substitutions</string>
+    <string name="notif_channel_substitutions_desc">Notifications about new substitutions</string>
+    <string name="notif_channel_timetable_changes">Timetable changes</string>
+    <string name="notif_channel_timetable_changes_desc">Notifications about timetable changes</string>
+    <string name="notif_channel_current_lesson">Current lesson</string>
+    <string name="notif_channel_current_lesson_desc">Shows the current/next lesson</string>
+
+    <string name="set_title">Settings</string>
+    <string name="set_back">Back</string>
+    <string name="set_close">Close</string>
+
+    <string name="set_section_notifications">Notifications</string>
+    <string name="set_notif_substitutions">New substitutions</string>
+    <string name="set_notif_substitutions_desc">When substitutions appear for your class</string>
+    <string name="set_notif_timetable">Timetable changes</string>
+    <string name="set_notif_timetable_desc">When your timetable changes</string>
+    <string name="set_notif_lesson">Current lesson</string>
+    <string name="set_notif_lesson_desc">Ongoing notification with the current lesson</string>
+    <string name="set_notif_system">System notifications</string>
+    <string name="set_notif_system_on">Enabled – tap to change in system settings</string>
+    <string name="set_notif_system_off">Disabled – tap to enable</string>
+
+    <string name="set_section_look">Appearance and language</string>
+    <string name="set_language">Language</string>
+    <string name="set_language_hint">Some screens are not translated yet.</string>
+    <string name="set_accent">Accent color</string>
+    <string name="set_accent_desc">Customize the look of the app</string>
+
+    <string name="set_section_setup">Setup</string>
+    <string name="set_setup_desc">Class, groups, language and notifications</string>
+
+    <string name="set_section_about">About</string>
+    <string name="set_version">Version</string>
+    <string name="set_privacy_policy">Privacy policy</string>
+    <string name="set_privacy_policy_desc">Opens the page in your browser</string>
+    <string name="set_data_info">Data and privacy</string>
+    <string name="set_data_info_desc">What data the app processes</string>
+    <string name="set_data_text">The app does not require an account or login.\n\nThe timetable and substitutions are loaded from the school\'s publicly available pages (Edupage).\n\nYour selected class, groups, language and colors are stored only on your device.\n\nPush notifications are delivered by Firebase Cloud Messaging (Google) and require a technical app installation identifier.\n\nThe app uses Firebase Analytics and Firebase In-App Messaging (Google) to collect anonymous usage statistics and show in-app messages.\n\nTo delete the data stored on your device, clear the app data in system settings or uninstall the app. See the privacy policy for details.</string>
+    <string name="set_licenses">Open-source licenses</string>
+    <string name="set_licenses_intro">This app uses open-source libraries:</string>
+    <string name="set_legal">Legal notice</string>
+    <string name="set_legal_text">Palone 2.0 is an independent project. It is not an official app of Edupage or the school and is not affiliated with them.\n\nThe timetable and substitutions come from publicly available sources and may be incomplete or delayed. If in doubt, check the school\'s official information.\n\nThe app is provided without warranty.</string>
+
+    <string name="set_section_support">Support</string>
+    <string name="set_rate">Rate on Google Play</string>
+    <string name="set_report">Report a problem</string>
+    <string name="set_report_desc">Send an email with app information</string>
+    <string name="set_report_subject">Problem report – Palone 2.0</string>
+    <string name="set_report_body">Describe the problem:\n\n\n---\nApp version: %1$s\nAndroid: %2$s\nDevice: %3$s</string>
+    <string name="set_contact">Contact</string>
+    <string name="set_donate">Support the developer</string>
+    <string name="set_footer">Palone 2.0 · version %1$s</string>
+</resources>

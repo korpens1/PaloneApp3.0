@@ -5,10 +5,15 @@ import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import com.google.accompanist.navigation.animation.AnimatedNavHost
 import com.google.accompanist.navigation.animation.composable
 import com.google.accompanist.navigation.animation.rememberAnimatedNavController
 import com.palone.paloneapp.data.ScreensProperties
+import com.palone.paloneapp.data.onboarding.OnboardingPrefs
+import com.palone.paloneapp.onboarding.ui.OnboardingScreen
+import com.palone.paloneapp.onboarding.ui.PermissionsScreen
 import com.palone.paloneapp.substitutions.ui.SubstitutionsScreen
 import com.palone.paloneapp.themeEditor.ThemeEditorScreen
 import com.palone.paloneapp.timetable.ui.TimetableScreen
@@ -22,10 +27,29 @@ fun PaloneApp(
     timetableViewModel: TimetableViewModel
 ) {
     val navHostController = rememberAnimatedNavController()
+    val context = LocalContext.current
+    val startDestination = remember {
+        if (OnboardingPrefs.isDone(context)) ScreensProperties.TimetableScreen.route
+        else ScreensProperties.OnboardingScreen.route
+    }
     AnimatedNavHost(
         navController = navHostController,
-        startDestination = ScreensProperties.SubstitutionsScreen.route
+        startDestination = startDestination
     ) {
+        composable(ScreensProperties.OnboardingScreen.route) {
+            OnboardingScreen(
+                timetableViewModel = timetableViewModel,
+                substitutionsViewModel = substitutionsViewModel,
+                navHostController = navHostController
+            )
+        }
+        composable(ScreensProperties.PermissionsScreen.route) {
+            PermissionsScreen(
+                timetableViewModel = timetableViewModel,
+                substitutionsViewModel = substitutionsViewModel,
+                navHostController = navHostController
+            )
+        }
         composable(
             ScreensProperties.SubstitutionsScreen.route,
             enterTransition = { slideIntoContainer(AnimatedContentScope.SlideDirection.End) },

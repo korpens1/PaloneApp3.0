@@ -14,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.palone.paloneapp.ui.TimetableViewModel
+import com.palone.paloneapp.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun HideGroupDialog(viewModel: TimetableViewModel, onDismissRequest: () -> Unit = {}) {
@@ -23,7 +25,7 @@ fun HideGroupDialog(viewModel: TimetableViewModel, onDismissRequest: () -> Unit 
             modifier = Modifier.verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = "Wskaż grupy które chcesz ukryć", fontSize = 18.sp)
+            Text(text = stringResource(R.string.sidebar_sel_groups_to_hide), fontSize = 18.sp)
             viewModel.getRawTimetableList().forEach {
                 if (it.className == viewModel.uiState.collectAsState().value.selectedSchoolClass)
                     it.day.forEach { it2 ->

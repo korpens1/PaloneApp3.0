@@ -3,6 +3,8 @@ package com.palone.paloneapp.timetable.useCases
 import com.palone.paloneapp.substitutions.data.models.SubstitutionData
 import com.palone.paloneapp.substitutions.data.models.SubstitutionDataEntry
 import com.palone.paloneapp.utils.between
+import androidx.compose.ui.res.stringResource
+
 
 class LessonToSubstitutionsProviderImpl : LessonToSubstitutionsProvider {
     //todo refactor pls bo oczy bolą

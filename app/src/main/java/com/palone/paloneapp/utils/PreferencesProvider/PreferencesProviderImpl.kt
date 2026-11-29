@@ -29,6 +29,11 @@ class PreferencesProviderImpl(context: Context, private val scope: CoroutineScop
         currentJob = scope.launch { preferencesRepository.updateHiddenGroupsFilter(groups) }
     }
 
+    fun updateGroupSelections(selections: Set<String>) {
+        currentJob = scope.launch { preferencesRepository.updateGroupSelections(selections) }
+    }
+    
+    val groupSelectionsFlow = preferencesRepository.groupSelectionsFlow
     val hiddenGroupsFilterFlow = preferencesRepository.hiddenGroupsFilterFlow
     val filterQueryFlow = preferencesRepository.filterQueryFlow
     val schoolClassFlow = preferencesRepository.schoolClassFlow

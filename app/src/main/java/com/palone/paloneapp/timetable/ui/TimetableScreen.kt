@@ -20,6 +20,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.palone.paloneapp.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -88,16 +90,16 @@ fun TimetableScreen(viewModel: TimetableViewModel, navHostController: NavHostCon
         scaffoldState = viewModel.uiState.collectAsState().value.scaffoldState,
         drawerContent = {
             DrawerItem(
-                "Ukryj aktualnie wyświetlane grupy",
+                stringResource(R.string.sidebar_hide_groups),
                 onClick = { shouldShowHideGroupDialog.value = true })
-            DrawerItem(title = "Wyszukaj nauczyciela") {
+            DrawerItem(title = stringResource(R.string.sidebar_search_teacher)) {
                 shouldShowDisplayTeacherTimetableDialog.value = true
             }
-            DrawerItem(title = "Wyszukaj po sali lekcyjnej") {
+            DrawerItem(title = stringResource(R.string.sidebar_search_class)) {
                 shouldShowClassRoomNameTimetableDialog.value = true
             }
             DrawerItem(
-                title = "Opcje",
+                title = stringResource(R.string.sidebar_options),
                 onClick = { navHostController.navigate(ScreensProperties.SettingsScreen.route) })
         },
         topBar = {
@@ -114,8 +116,8 @@ fun TimetableScreen(viewModel: TimetableViewModel, navHostController: NavHostCon
             modifier = Modifier
                 .padding(padding),
             state = rememberSwipeRefreshState(isRefreshing = viewModel.uiState.collectAsState().value.isLoading),
-            onRefresh = { /*TODO*/ },
-            swipeEnabled = false
+            onRefresh = { viewModel.refreshTimetable() },
+            swipeEnabled = true
         ) {
             Column(
                 modifier = Modifier
@@ -132,7 +134,7 @@ fun TimetableScreen(viewModel: TimetableViewModel, navHostController: NavHostCon
                             val data = scope.entries.filter {
                                 !viewModel.uiState.value.hiddenGroups.contains(
                                     it.groupName
-                                )
+                                ) && viewModel.isEntryVisible(it)
                             }
                             val substitutions =
                                 viewModel.getSubstitutionsForSelectedLesson(scope.lessonNumber)
@@ -142,7 +144,7 @@ fun TimetableScreen(viewModel: TimetableViewModel, navHostController: NavHostCon
                                         data.any { it2 ->
                                             it.subject.contains(
                                                 it2.groupName.replace(".", "")
-                                            ) || it2.groupName == "Cała klasa"
+                                            ) || it2.groupName == stringResource(R.string.sidebar_full_class)
                                         }
                                     }//TODO ("Ability to disable this filter because it may break some substitutions in the future")
                             TimetableElement(

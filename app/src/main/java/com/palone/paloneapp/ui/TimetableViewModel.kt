@@ -8,6 +8,8 @@ import com.palone.paloneapp.substitutions.data.models.SubstitutionData
 import com.palone.paloneapp.substitutions.data.models.SubstitutionDataEntry
 import com.palone.paloneapp.substitutions.domain.substitutionsDataManager.SubstitutionsDataManagerImpl
 import com.palone.paloneapp.timetable.data.models.TimetableData
+import com.palone.paloneapp.timetable.data.models.TimetableDataEntry
+import com.palone.paloneapp.timetable.domain.GroupCategory
 import com.palone.paloneapp.timetable.data.models.TimetableLessons
 import com.palone.paloneapp.timetable.data.models.TimetableScreenUiState
 import com.palone.paloneapp.timetable.domain.timetableDataManager.TimetableDataManagerImpl
@@ -42,7 +44,7 @@ class TimetableViewModel(private val lessonToSubstitutionsProvider: LessonToSubs
 
     private val timeManager = TimeManagerImpl(_currentCalendar)
     private val currentDate = timeManager.getCurrentDate()
-    private val tomorrowDate = timeManager.getTomorrowDate()
+    private val tomorrowDate = timeManager.getNextSchoolDate()
 
     private var timetableList: List<TimetableData> = emptyList()
     private var allSchoolClassNames: MutableList<String> = mutableListOf()
@@ -55,11 +57,14 @@ class TimetableViewModel(private val lessonToSubstitutionsProvider: LessonToSubs
         preferencesProvider.updateHiddenGroupsFilter(groups.toSet())
     }
 
-    override suspend fun updateUiStateWithPreferences() {
+     override suspend fun updateUiStateWithPreferences() {
         _uiState.update {
             it.copy(
                 selectedSchoolClass = preferencesProvider.schoolClassFlow.first(),
-                hiddenGroups = preferencesProvider.hiddenGroupsFilterFlow.first().toList()
+                hiddenGroups = preferencesProvider.hiddenGroupsFilterFlow.first().toList(),
+                groupSelections = GroupCategory.decodeSelections(
+                    preferencesProvider.groupSelectionsFlow.first()
+                )
             )
         }
     }
@@ -114,10 +119,34 @@ class TimetableViewModel(private val lessonToSubstitutionsProvider: LessonToSubs
     }
 
     fun setSchoolClassQuery(schoolClassName: String) {
-        _uiState.update { it.copy(selectedSchoolClass = schoolClassName, isLoading = true) }
+        val classChanged = schoolClassName != _uiState.value.selectedSchoolClass
+        _uiState.update {
+            it.copy(
+                selectedSchoolClass = schoolClassName,
+                groupSelections = if (classChanged) emptyMap() else it.groupSelections,
+                isLoading = true
+            )
+        }
         _uiState.update { it.copy(lessonsList = getTimetableLessons(), isLoading = false) }
         saveSchoolClassPreferences(schoolClassName)
+        if (classChanged) preferencesProvider.updateGroupSelections(emptySet())
     }
+
+    fun getEntriesForClass(schoolClassName: String): List<TimetableDataEntry> =
+        timetableList.firstOrNull { it.className == schoolClassName }
+            ?.day?.flatMap { it.lessons }?.flatMap { it.entries }
+            ?.distinct()
+            .orEmpty()
+
+    fun setGroupSelection(category: GroupCategory, key: String) {
+        val updated = _uiState.value.groupSelections + (category.id to key)
+        _uiState.update { it.copy(groupSelections = updated, lessonsList = getTimetableLessons()) }
+        preferencesProvider.updateGroupSelections(GroupCategory.encodeSelections(updated))
+    }
+
+    fun isEntryVisible(entry: TimetableDataEntry): Boolean =
+        GroupCategory.isVisible(entry, _uiState.value.groupSelections)
+
 
     private fun getTimetableLessons(): List<TimetableLessons> {
         timetableList.sortedBy { it.className }
@@ -135,7 +164,13 @@ class TimetableViewModel(private val lessonToSubstitutionsProvider: LessonToSubs
         timetableList = data
         allSchoolClassNames.clear()
         timetableList.forEach { allSchoolClassNames.add(it.className) }
-        _uiState.update { it.copy(lessonsList = getTimetableLessons(), isLoading = false) }
+        _uiState.update {
+            it.copy(
+                schoolClassNames = allSchoolClassNames.toList(),
+                lessonsList = getTimetableLessons(),
+                isLoading = false
+            )
+        }
     }
 
     fun selectDay(day: String) {
@@ -235,19 +270,24 @@ class TimetableViewModel(private val lessonToSubstitutionsProvider: LessonToSubs
 
     }
 
+    fun refreshTimetable() {
+        viewModelScope.launch {
+            timetableDataManager.getTimetableData(directory, timetableDataParser)
+                .collect { value ->
+                    refreshTimetableWithNewData(value)
+                }
+        }
+    }
+
     override fun initializer() { //TODO zrobić dependency injection i wsadzić preferences provider jako argument
         viewModelScope.launch {
             updateUiStateWithPreferences()
             _uiState.update { it.copy(todayDate = currentDate) }
-            selectDay(if (_currentCalendar.get(Calendar.HOUR_OF_DAY) > 16) timeManager.getTomorrowDate().day_of_week_name else timeManager.getCurrentDate().day_of_week_name)
-            launch {
-                timetableDataManager.getTimetableData(directory, timetableDataParser)
-                    .collect { value ->
-                        refreshTimetableWithNewData(
-                            value
-                        )
-                    }
-            }
+            val initialDay = (if (_currentCalendar.get(Calendar.HOUR_OF_DAY) > 20)
+                timeManager.getNextSchoolDate().day_of_week_name
+            else timeManager.getCurrentDate().day_of_week_name)
+            selectDay(if (initialDay == "weekend") "Pn" else initialDay)
+            refreshTimetable()
             launch {
                 substitutionsToday = substitutionsDataManager.getSubstitutionsDataWithLocalDate(
                     htmlParser,
