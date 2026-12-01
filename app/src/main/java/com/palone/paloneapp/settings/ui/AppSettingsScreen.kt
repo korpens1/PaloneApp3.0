@@ -305,7 +305,7 @@ fun AppSettingsScreen(navHostController: NavHostController) {
         val selectLanguage: (String) -> Unit = { code ->
             showLanguageDialog = false
             OnboardingPrefs.setLanguage(context, code)
-            // przeładowanie Activity, żeby teksty od razu zmieniły język
+
             if (LocaleHelper.currentLanguage(context) != code) (context as Activity).recreate()
         }
         AlertDialog(

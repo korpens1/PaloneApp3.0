@@ -81,7 +81,7 @@ fun OnboardingScreen(
                 modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
-            ) { Text(text = "Palone 2.0") }
+            ) { Text(text = "Palone 3.0") }
         }
 
         Column(
@@ -109,7 +109,6 @@ fun OnboardingScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // ---------- JĘZYK ----------
             SectionCard(title = stringResource(R.string.onb_language_title)) {
                 LocaleHelper.supportedLanguages.forEach { code ->
                     LanguageRow(
@@ -318,7 +317,7 @@ private fun LanguageRow(label: String, hint: String?, selected: Boolean, onClick
 @Composable
 private fun OnboardingDropdown(
     selectedText: String,
-    options: List<Pair<String, String>>, // klucz do etykieta
+    options: List<Pair<String, String>>,
     onSelect: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }

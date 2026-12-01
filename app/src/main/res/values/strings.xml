@@ -5,7 +5,7 @@
     <string name="app_widget_description">This is an app widget description</string>
     <string name="msg_token_fmt">token?</string>
     <!--  Onboarding  -->
-    <string name="onb_title">Witaj w Palone 2.0</string>
+    <string name="onb_title">Witaj w Palone 3.0</string>
     <string name="onb_subtitle">Ustaw aplikację pod siebie – zajmie to chwilę.</string>
     <string name="onb_language_title">Język</string>
     <string name="onb_language_pl" translatable="false">Polski</string>
@@ -121,16 +121,23 @@
     <string name="set_licenses">Licencje open source</string>
     <string name="set_licenses_intro">Aplikacja korzysta z bibliotek open source:</string>
     <string name="set_legal">Informacje prawne</string>
-    <string name="set_legal_text">Palone 2.0 to niezależny projekt. Nie jest oficjalną aplikacją Edupage ani szkoły i nie jest z nimi powiązany.\n\nPlan lekcji i zastępstwa pochodzą z publicznie dostępnych źródeł i mogą być niepełne lub opóźnione. W razie wątpliwości sprawdź oficjalne informacje szkoły.\n\nAplikacja jest udostępniana bez gwarancji.</string>
+    <string name="set_legal_text">Palone 3.0 to niezależny projekt. Nie jest oficjalną aplikacją Edupage ani szkoły i nie jest z nimi powiązany.\n\nPlan lekcji i zastępstwa pochodzą z publicznie dostępnych źródeł i mogą być niepełne lub opóźnione. W razie wątpliwości sprawdź oficjalne informacje szkoły.\n\nAplikacja jest udostępniana bez gwarancji.</string>
 
     <string name="set_section_support">Wsparcie</string>
     <string name="set_rate">Oceń w Google Play</string>
     <string name="set_report">Zgłoś problem</string>
     <string name="set_report_desc">Wyślij e-mail z informacjami o aplikacji</string>
-    <string name="set_report_subject">Zgłoszenie problemu – Palone 2.0</string>
+    <string name="set_report_subject">Zgłoszenie problemu – Palone 3.0</string>
     <string name="set_report_body">Opisz problem:\n\n\n---\nWersja aplikacji: %1$s\nAndroid: %2$s\nUrządzenie: %3$s</string>
     <string name="set_contact">Kontakt</string>
     <string name="set_donate">Wesprzyj twórcę</string>
-    <string name="set_footer">Palone 2.0 · wersja %1$s</string>
+    <string name="set_footer">Palone 3.0 · wersja %1$s</string>
     
+    <string name="tt_badge_substitution">ZASTĘPSTWO</string>
+    <string name="tt_badge_cancelled">ODWOŁANE</string>
+    <string name="tt_badge_moved">PRZENIESIONA</string>
+    <string name="tt_badge_room">ZMIANA SALI</string>
+    <string name="tt_moved_to">Na lekcję %1$d</string>
+    <string name="tt_moved_from">Z lekcji %1$d</string>
+
 </resources>

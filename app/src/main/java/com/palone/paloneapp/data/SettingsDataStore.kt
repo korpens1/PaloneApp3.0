@@ -17,7 +17,7 @@ object SettingsKeys {
 class SettingsRepository(private val context: Context) {
 
     val notifZastepstwa = context.dataStore.data.map { it[SettingsKeys.NOTIF_ZASTEPSTWA] ?: true }
-    val notifPlan = context.dataStore.data.map { it[SettingsKeys.NOTIF_PLAN] ?: false }
+    val notifPlan = context.dataStore.data.map { it[SettingsKeys.NOTIF_PLAN] ?: true }
     val notifLekcja = context.dataStore.data.map { it[SettingsKeys.NOTIF_LEKCJA] ?: true }
 
     suspend fun setNotifZastepstwa(value: Boolean) {

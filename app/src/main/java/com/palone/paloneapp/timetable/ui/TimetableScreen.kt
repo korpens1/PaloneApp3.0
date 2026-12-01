@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.*
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -14,16 +15,15 @@ import androidx.compose.material.Scaffold
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.palone.paloneapp.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsControllerCompat
@@ -31,6 +31,7 @@ import androidx.navigation.NavHostController
 import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.palone.paloneapp.data.ScreensProperties
+import com.palone.paloneapp.timetable.domain.LessonChangeParser
 import com.palone.paloneapp.timetable.ui.components.*
 import com.palone.paloneapp.ui.TimetableViewModel
 import com.palone.paloneapp.ui.components.DrawerItem
@@ -90,16 +91,16 @@ fun TimetableScreen(viewModel: TimetableViewModel, navHostController: NavHostCon
         scaffoldState = viewModel.uiState.collectAsState().value.scaffoldState,
         drawerContent = {
             DrawerItem(
-                stringResource(R.string.sidebar_hide_groups),
+                "Ukryj aktualnie wyświetlane grupy",
                 onClick = { shouldShowHideGroupDialog.value = true })
-            DrawerItem(title = stringResource(R.string.sidebar_search_teacher)) {
+            DrawerItem(title = "Wyszukaj nauczyciela") {
                 shouldShowDisplayTeacherTimetableDialog.value = true
             }
-            DrawerItem(title = stringResource(R.string.sidebar_search_class)) {
+            DrawerItem(title = "Wyszukaj po sali lekcyjnej") {
                 shouldShowClassRoomNameTimetableDialog.value = true
             }
             DrawerItem(
-                title = stringResource(R.string.sidebar_options),
+                title = "Opcje",
                 onClick = { navHostController.navigate(ScreensProperties.SettingsScreen.route) })
         },
         topBar = {
@@ -112,79 +113,110 @@ fun TimetableScreen(viewModel: TimetableViewModel, navHostController: NavHostCon
         floatingActionButton = {
             MainFloatingActionButton(viewModel = viewModel, navHostController = navHostController)
         }) { padding ->
-        SwipeRefresh(
-            modifier = Modifier
-                .padding(padding),
-            state = rememberSwipeRefreshState(isRefreshing = viewModel.uiState.collectAsState().value.isLoading),
-            onRefresh = { viewModel.refreshTimetable() },
-            swipeEnabled = true
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+        val uiState = viewModel.uiState.collectAsState().value
 
-                viewModel.uiState.collectAsState().value.lessonsList.forEach { it2 ->
-                    AnimatedContent(
-                        targetState = it2,
-                        transitionSpec = { scaleIn() with fadeOut() }) { scope ->
-                        Row {
-                            val data = scope.entries.filter {
-                                !viewModel.uiState.value.hiddenGroups.contains(
-                                    it.groupName
-                                ) && viewModel.isEntryVisible(it)
-                            }
-                            val substitutions =
-                                viewModel.getSubstitutionsForSelectedLesson(scope.lessonNumber)
-                                    .collectAsState(
-                                        initial = emptyList()
-                                    ).value.filter {
-                                        data.any { it2 ->
-                                            it.subject.contains(
-                                                it2.groupName.replace(".", "")
-                                            ) || it2.groupName == stringResource(R.string.sidebar_full_class)
-                                        }
-                                    }//TODO ("Ability to disable this filter because it may break some substitutions in the future")
-                            TimetableElement(
-                                data = data,
-                                modifier = Modifier
-                                    .padding(top = 5.dp),
-                                lessonNumber = scope.lessonNumber,
-                                currentLesson = viewModel.uiState.collectAsState().value.currentLesson,
-                                todayDayInWeek = calendarTodayDayOfWeek.value,
-                                substitutions = substitutions,
-                                areSubstitutionsForTomorrow = viewModel.uiState.collectAsState().value.selectedDay != viewModel.uiState.collectAsState().value.todayDate.day_of_week_name,
-                                lessonProgress = viewModel.uiState.collectAsState().value.currentLessonProgress
-                            )
-                        }
+        val subjectNames = remember(uiState.selectedSchoolClass, uiState.schoolClassNames) {
+            LessonChangeParser.subjectNameMap(
+                viewModel.getEntriesForClass(uiState.selectedSchoolClass)
+            )
+        }
+        val lessonEntries =
+            remember(uiState.lessonsList, uiState.hiddenGroups, uiState.groupSelections) {
+                uiState.lessonsList.associate { lesson ->
+                    lesson.lessonNumber to lesson.entries.filter {
+                        !uiState.hiddenGroups.contains(it.groupName) && viewModel.isEntryVisible(it)
                     }
                 }
             }
-            Column(
-                modifier = Modifier
-                    .offset(
-                        x = LocalConfiguration.current.screenWidthDp.dp - 50.dp
-                    )
-                    .fillMaxHeight(), verticalArrangement = Arrangement.Center
+
+        val scrollState = rememberScrollState()
+        LaunchedEffect(uiState.selectedDay) { scrollState.scrollTo(0) }
+
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+        ) {
+            DayPillSelector(
+                selectedDay = uiState.selectedDay,
+                onDaySelected = { viewModel.selectDay(it) },
+                showGroupFilterIndicator = uiState.hiddenGroups.isNotEmpty(),
+                onGroupFilterClick = { shouldShowHideGroupDialog.value = true }
+            )
+
+            SwipeRefresh(
+                modifier = Modifier.weight(1f),
+                state = rememberSwipeRefreshState(isRefreshing = uiState.isLoading),
+                onRefresh = { viewModel.refreshTimetable() },
+                swipeEnabled = true
             ) {
-                if (viewModel.uiState.collectAsState().value.hiddenGroups.isNotEmpty())
-                    FilterActiveButtonFloatingActionButton(
-                        modifier = Modifier
-                            .size(20.dp)
-                            .offset(x = 18.dp)
-                    ) { shouldShowHideGroupDialog.value = true }
-                else
-                    Spacer(modifier = Modifier.size(20.dp))
-                DaySelector(
-                    selectedDay = viewModel.uiState.collectAsState().value.selectedDay,
-                    onDaySelected = { viewModel.selectDay(it) },
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .pointerInput(uiState.selectedDay) {
+                            var total = 0f
+                            detectHorizontalDragGestures(
+                                onDragStart = { total = 0f },
+                                onDragCancel = { total = 0f },
+                                onDragEnd = {
+                                    val threshold = 80.dp.toPx()
+                                    val days = listOf("Pn", "Wt", "Śr", "Czw", "Pi")
+                                    val index = days.indexOf(uiState.selectedDay)
+                                    if (total <= -threshold && index in 0 until days.lastIndex)
+                                        viewModel.selectDay(days[index + 1])
+                                    else if (total >= threshold && index > 0)
+                                        viewModel.selectDay(days[index - 1])
+                                },
+                                onHorizontalDrag = { change, amount ->
+                                    total += amount
+                                    change.consume()
+                                }
+                            )
+                        }
+                        .verticalScroll(scrollState),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    uiState.lessonsList.forEach { it2 ->
+                        AnimatedContent(
+                            targetState = it2,
+                            transitionSpec = { scaleIn() with fadeOut() }) { scope ->
+                            Row {
+                                val data = scope.entries.filter {
+                                    !viewModel.uiState.value.hiddenGroups.contains(
+                                        it.groupName
+                                    ) && viewModel.isEntryVisible(it)
+                                }
+                                val substitutions =
+                                    viewModel.getSubstitutionsForSelectedLesson(scope.lessonNumber)
+                                        .collectAsState(
+                                            initial = emptyList()
+                                        ).value.filter {
+                                            data.any { it2 ->
+                                                it.subject.contains(
+                                                    it2.groupName.replace(".", "")
+                                                ) || it2.groupName == "Cała klasa"
+                                            }
+                                        }//TODO ("Ability to disable this filter because it may break some substitutions in the future")
+                                TimetableElement(
+                                    data = data,
+                                    modifier = Modifier
+                                        .padding(start = 12.dp, end = 12.dp, top = 6.dp),
+                                    lessonNumber = scope.lessonNumber,
+                                    currentLesson = uiState.currentLesson,
+                                    todayDayInWeek = calendarTodayDayOfWeek.value,
+                                    substitutions = substitutions,
+                                    areSubstitutionsForTomorrow = uiState.selectedDay != uiState.todayDate.day_of_week_name,
+                                    lessonProgress = uiState.currentLessonProgress,
+                                    subjectNames = subjectNames,
+                                    lessonEntries = lessonEntries
+                                )
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(88.dp))
+                }
             }
-
-
         }
     }
 }
-

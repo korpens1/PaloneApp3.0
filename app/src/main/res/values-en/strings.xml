@@ -1,6 +1,6 @@
 <resources>
     <!--  Onboarding  -->
-    <string name="onb_title">Welcome to Palone 2.0</string>
+    <string name="onb_title">Welcome to Palone 3.0</string>
     <string name="onb_subtitle">Set the app up for yourself – it only takes a moment.</string>
     <string name="onb_language_title">Language</string>
     <string name="onb_language_system_hint">from system</string>
@@ -114,15 +114,22 @@
     <string name="set_licenses">Open-source licenses</string>
     <string name="set_licenses_intro">This app uses open-source libraries:</string>
     <string name="set_legal">Legal notice</string>
-    <string name="set_legal_text">Palone 2.0 is an independent project. It is not an official app of Edupage or the school and is not affiliated with them.\n\nThe timetable and substitutions come from publicly available sources and may be incomplete or delayed. If in doubt, check the school\'s official information.\n\nThe app is provided without warranty.</string>
+    <string name="set_legal_text">Palone 3.0 is an independent project. It is not an official app of Edupage or the school and is not affiliated with them.\n\nThe timetable and substitutions come from publicly available sources and may be incomplete or delayed. If in doubt, check the school\'s official information.\n\nThe app is provided without warranty.</string>
 
     <string name="set_section_support">Support</string>
     <string name="set_rate">Rate on Google Play</string>
     <string name="set_report">Report a problem</string>
     <string name="set_report_desc">Send an email with app information</string>
-    <string name="set_report_subject">Problem report – Palone 2.0</string>
+    <string name="set_report_subject">Problem report – Palone 3.0</string>
     <string name="set_report_body">Describe the problem:\n\n\n---\nApp version: %1$s\nAndroid: %2$s\nDevice: %3$s</string>
     <string name="set_contact">Contact</string>
     <string name="set_donate">Support the developer</string>
-    <string name="set_footer">Palone 2.0 · version %1$s</string>
+    <string name="set_footer">Palone 3.0 · version %1$s</string>
+
+    <string name="tt_badge_substitution">SUBSTITUTION</string>
+    <string name="tt_badge_cancelled">CANCELLED</string>
+    <string name="tt_badge_moved">MOVED</string>
+    <string name="tt_badge_room">ROOM CHANGE</string>
+    <string name="tt_moved_to">To lesson %1$d</string>
+    <string name="tt_moved_from">From lesson %1$d</string>
 </resources>

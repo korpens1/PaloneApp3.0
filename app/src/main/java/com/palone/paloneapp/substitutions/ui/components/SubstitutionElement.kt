@@ -120,7 +120,7 @@ fun SubstitutionElement(
                 ) {
                     Text(
                         text = "© ${Clock.System.now()
-                            .toLocalDateTime(TimeZone.currentSystemDefault()).year} • Palone App 2.0",
+                            .toLocalDateTime(TimeZone.currentSystemDefault()).year} • Palone App 3.0",
                         fontSize = 15.sp,
                         color = Color(red = 203, green = 191, blue = 187, alpha = 0xAA)
                     )

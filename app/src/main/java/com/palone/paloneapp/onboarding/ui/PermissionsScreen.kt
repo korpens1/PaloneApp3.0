@@ -114,7 +114,7 @@ fun PermissionsScreen(
                 modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
-            ) { Text(text = "Palone 2.0") }
+            ) { Text(text = "Palone 3.0") }
         }
 
         Column(
@@ -126,7 +126,6 @@ fun PermissionsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // duża ikona
             Card(
                 backgroundColor = colors.surface,
                 contentColor = colors.onBackground,

@@ -35,7 +35,7 @@ fun TopBar(
                 Icon(Icons.Default.Menu, "Drawer")
 
             }
-            Text(text = "Palone 2.0")
+            Text(text = "Palone 3.0")
             additionalButton()
         }
     }

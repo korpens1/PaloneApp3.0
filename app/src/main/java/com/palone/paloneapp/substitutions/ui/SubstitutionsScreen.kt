@@ -170,7 +170,9 @@ fun SubstitutionsScreen(viewModel: SubstitutionsViewModel, navHostController: Na
 
                 }) {
                 Column(
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    modifier = Modifier
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     if (viewModel.uiState.collectAsState().value.filteredSubstitutionsList.isNullOrEmpty())

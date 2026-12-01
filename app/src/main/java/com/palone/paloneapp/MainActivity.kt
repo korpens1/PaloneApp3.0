@@ -106,7 +106,6 @@ class MainActivity : ComponentActivity() {
         })
     }
 
-    // Declare the launcher at the top of your Activity/Fragment:
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
